@@ -8,7 +8,7 @@ EXEC    := $(COMPOSE) exec $(TTY) $(SERVICE) bash -c
 .PHONY: help build up down shell check stop xhost turtlesim colcon test patrol clean
 
 help: ## Komutları listele
-	@grep -E '^[a-z]+:.*##' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  make %-10s %s\n", $$1, $$2}'
+	@LC_ALL=C grep -E '^[a-zA-Z_-]+:.*##' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  make %-10s %s\n", $$1, $$2}'
 
 build: ## Docker imajını derle
 	$(COMPOSE) build
